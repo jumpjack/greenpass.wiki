@@ -76,29 +76,31 @@ Source: https://github.com/StefH/Dutch-CoronaCheck-QR-Code-Decoder-and-Verifier/
 
 PHP
 ---
-function bctobytestring($dec) {
-    $last = bcmod($dec, 256);
-    $remain = bcdiv(bcsub($dec, $last), 256);
 
-    if($remain == 0) {
-        return chr($last);
-    } else {
-        $t = bctobytestring($remain).chr($last);
-        return $t;
-    }
-}
+	function bctobytestring($dec) {
+	    $last = bcmod($dec, 256);
+	    $remain = bcdiv(bcsub($dec, $last), 256);
 
-function base45nl_decode($inp) {
-    $base45_nl_charset = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
-    $num = "0";
-    for ($i = 0; $i < strlen($inp); $i++) {
-        $position = strpos($base45_nl_charset, $inp[$i]);
-        $num = bcmul($num,45);
-        $num = bcadd($num,$position);
-    }
-    $res = bctobytestring($num);
-    return $res;
-}
+	    if($remain == 0) {
+	        return chr($last);
+	    } else {
+	        $t = bctobytestring($remain).chr($last);
+	        return $t;
+	    }
+	}
+
+	function base45nl_decode($inp) {
+	    $base45_nl_charset = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+	    $num = "0";
+	    for ($i = 0; $i < strlen($inp); $i++) {
+	        $position = strpos($base45_nl_charset, $inp[$i]);
+	        $num = bcmul($num,45);
+	        $num = bcadd($num,$position);
+	    }
+	    $res = bctobytestring($num);
+	    return $res;
+	}
+
 
 Source: https://github.com/breenstorm/certdata/blob/5614c0e6b3911807f61591cdcf8f4472621baccd/index.php
 
