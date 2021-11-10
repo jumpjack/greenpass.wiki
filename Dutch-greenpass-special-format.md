@@ -151,6 +151,11 @@ PHP
 
 Source: https://github.com/breenstorm/certdata/blob/5614c0e6b3911807f61591cdcf8f4472621baccd/index.php
 
+GO
+--
+
+Source: https://github.com/minvws/nl-covid19-coronacheck-idemix/blob/4c625928010541d6669ccf2b39f2fd1609b36c48/holder/disclosure.go
+
 ------------
 
 References for dutch greenpass:
