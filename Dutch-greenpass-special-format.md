@@ -101,6 +101,53 @@ PHP
 	    return $res;
 	}
 
+	            $b458_data = str_replace("NL2:","",$data);
+	            $asn1_data = base45nl_decode($b458_data);
+	            $offset = 0;
+	//            var_dump(bin2hex($asn1_data));
+	            $asn1_object = new FG\ASN1\UnknownConstructedObject($asn1_data,$offset);
+	//            var_dump($asn1_object);
+	            $signature = bctobytestring($asn1_object->getChildren()[1]->getContent());
+
+	            $certdata = [];
+	            $certdata["type"]="NL";
+
+	            $certdata["header"]=[];
+	            $certdata["payload"]=[];
+	            $attrs = ['metaData',
+	                'isSpecimen',
+	                'isPaperProof',
+	                'validFrom',
+	                'validForHours',
+	                'firstNameInitial',
+	                'lastNameInitial',
+	                'birthDay',
+	                'birthMonth'];
+	            $attr_data = $asn1_object->getChildren()[6]->getContent();
+	//            var_dump(bctobytestring($attr_data[0]));
+	//            $signerdata = $asn1_header_data->getChildren();
+	//            $certdata["header"]["version"]=$signerdata[1]->getContent();
+	//            $certdata["header"]["kid"]=$signerdata[0]->getContent();
+	            for ($a=1; $a<count($attr_data);$a++) {
+	                $rawval = $attr_data[$a]->getContent();
+	                if ((intval($rawval) & 0x01) == 0x01) {
+	                    $bytes = pack("L", intval($rawval) >> 1);
+	                    $bitsize = (strlen(dechex(intval($rawval) >> 1))*4);
+	                    $bytes = substr($bytes,0,floor(($bitsize + 7)/8));
+	//                    var_dump(floor(($bitsize + 7)/8));
+	//                    var_dump($bytes);
+	                    $certdata["payload"][$attrs[$a]]=implode(array_map("chr", $bytes));
+	                } else {
+	                    $certdata["payload"][$attrs[$a]]=null;
+	                }
+	                $certdata["payload"][$attrs[$a]]=intval($rawval)>>1;
+	            }
+
+	            $certdata["signature"]=[];
+	            $certdata["signature"]["value"]=bin2hex($signature);
+	            $certdata["signature"]["blocked"]=getNLCertBlocked($signature);
+
+	            $res = $certdata;
 
 Source: https://github.com/breenstorm/certdata/blob/5614c0e6b3911807f61591cdcf8f4472621baccd/index.php
 
