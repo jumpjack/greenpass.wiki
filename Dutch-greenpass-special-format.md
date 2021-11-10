@@ -7,16 +7,15 @@ I found these algorithms to decode such string:
 Python
 ------
 
-def base45decode_nl(s: str) -> bytes:
-     base45_nl_charset = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
-
-     s_len = len(s)
-     res = 0
-     for i, c in enumerate(s):
-         f = base45_nl_charset.index(c)
-         w = 45 ** (s_len - i - 1)
-         res += f * w
-     return res.to_bytes((res.bit_length() + 7) // 8, byteorder='big') 
+    def base45decode_nl(s: str) -> bytes:
+         base45_nl_charset = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
+         s_len = len(s)
+         res = 0
+         for i, c in enumerate(s):
+             f = base45_nl_charset.index(c)
+             w = 45 ** (s_len - i - 1)
+             res += f * w
+         return res.to_bytes((res.bit_length() + 7) // 8, byteorder='big') 
 
  - Source: https://github.com/perfacilis/php-covid-qr/blob/ab462d798a143ff2ae9bc142b7bb1ccf322dc4be/tools/base45nl.py
  - Discussion: https://www.bartwolff.com/Blog/2021/08/21/decoding-the-dutch-domestic-coronacheck-qr-code
