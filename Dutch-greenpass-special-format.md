@@ -77,10 +77,31 @@ Source: https://github.com/StefH/Dutch-CoronaCheck-QR-Code-Decoder-and-Verifier/
 
 PHP
 ---
+`function bctobytestring($dec) {`
+    `$last = bcmod($dec, 256);`
+    `$remain = bcdiv(bcsub($dec, $last), 256);`
 
-This PHP script relies on Python script...
+    `if($remain == 0) {`
+        `return chr($last);`
+    `} else {`
+        `$t = bctobytestring($remain).chr($last);`
+        `return $t;`
+    `}`
+`}`
 
-https://github.com/perfacilis/php-covid-qr/tree/ab462d798a143ff2ae9bc142b7bb1ccf322dc4be
+`function base45nl_decode($inp) {`
+    `$base45_nl_charset = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";`
+    `$num = "0";`
+    `for ($i = 0; $i < strlen($inp); $i++) {`
+        `$position = strpos($base45_nl_charset, $inp[$i]);`
+        `$num = bcmul($num,45);`
+        `$num = bcadd($num,$position);`
+    `}`
+    `$res = bctobytestring($num);`
+    `return $res;`
+`}`
+
+Source: https://github.com/breenstorm/certdata/blob/5614c0e6b3911807f61591cdcf8f4472621baccd/index.php
 
 ------------
 
@@ -89,7 +110,9 @@ References for dutch greenpass:
  - https://www.bartwolff.com/Blog/2021/08/21/decoding-the-dutch-domestic-coronacheck-qr-code
  - https://www.perfacilis.com/blog/security/decode-corona-qr-codes-using-php.html
  - https://github.com/StefH/Dutch-CoronaCheck-QR-Code-Decoder-and-Verifier#overview
+ - https://github.com/perfacilis/php-covid-qr/tree/ab462d798a143ff2ae9bc142b7bb1ccf322dc4be
 
+------------
 
 Dutch/Holland greenpass structure:
 
